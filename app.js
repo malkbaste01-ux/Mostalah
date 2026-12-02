@@ -81,7 +81,7 @@ const TRACKS = [
   },
   {
     id: 1,
-    src: './assets/audio2.mp3',
+    src: './/audio2.mp3',
     paragraphs: [
       {
         id: 't2_p1',
@@ -141,7 +141,7 @@ const TRACKS = [
   },
   {
     id: 2,
-    src: './assets/audio3.mp3',
+    src: './/audio3.mp3',
     paragraphs: [
       {
         id: 't3_p1',
