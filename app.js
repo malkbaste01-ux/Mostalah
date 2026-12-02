@@ -12,7 +12,7 @@ if ('serviceWorker' in navigator) {
 const TRACKS = [
   {
     id: 0,
-    src: './assets/audio1.mp3',
+    src: './/audio1.mp3',
     paragraphs: [
       {
         id: 't1_p1',
