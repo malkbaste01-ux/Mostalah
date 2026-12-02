@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#091b3a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Terminologie" />
+  <title>Terminologie Juridique | المصطلحات القانونية</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo-frame">
+        <img src="./assets/logo.png" alt="Terminologie Juridique" class="app-logo" />
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-title-fr">Terminologie Juridique</h1>
+        <p class="brand-title-ar">المصطلحات القانونية • الصوت الأصلي</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="offlineBadge" class="status-badge" title="حالة التخزين بدون إنترنت">
+        <span class="dot"></span>
+        <span id="offlineText">محفوظ بدون نت</span>
+      </span>
+    </div>
+  </header>
+
+  <nav class="tracks-nav" aria-label="المقاطع الصوتية">
+    <button class="track-tab active" data-track="0" type="button">
+      <span class="tab-num">01</span>
+      <span class="tab-label">تعريف القانون وخصائصه</span>
+    </button>
+    <button class="track-tab" data-track="1" type="button">
+      <span class="tab-num">02</span>
+      <span class="tab-label">الجزاءات وعناصر القاعدة</span>
+    </button>
+    <button class="track-tab" data-track="2" type="button">
+      <span class="tab-num">03</span>
+      <span class="tab-label">القواعد الآمرة والدين والأخلاق</span>
+    </button>
+  </nav>
+
+  <section class="toolbar-card">
+    <div class="toolbar-row">
+      <div class="repeat-controls">
+        <span class="control-label">إعادة الفقرة تلقائياً:</span>
+        <div class="pill-group" id="repeatModeGroup">
+          <button class="pill-btn active" data-repeat="0" type="button">إيقاف</button>
+          <button class="pill-btn" data-repeat="2" type="button">2x</button>
+          <button class="pill-btn" data-repeat="3" type="button">3x</button>
+          <button class="pill-btn" data-repeat="5" type="button">5x</button>
+          <button class="pill-btn" data-repeat="inf" type="button">∞ مستمر</button>
+        </div>
+      </div>
+
+      <div class="gap-controls">
+        <span class="control-label">وقفة الترديد:</span>
+        <div class="pill-group" id="repeatGapGroup">
+          <button class="pill-btn active" data-gap="0" type="button">0ث</button>
+          <button class="pill-btn" data-gap="1" type="button">1ث</button>
+          <button class="pill-btn" data-gap="2" type="button">2ث</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-hint">
+      <span>💡 اضغط مطولاً على زر التشغيل للتسريع الفوري <strong>2.0x</strong>، أو اسحب زر السرعة يميناً ويساراً لضبطها بسلاسة.</span>
+    </div>
+  </section>
+
+  <main id="paragraphsContainer" class="paragraphs-list"></main>
+
+  <footer class="player-dock">
+    <div class="progress-wrapper">
+      <span id="currentTimeLabel" class="time-text">00:00</span>
+      <input id="seekBar" type="range" min="0" max="100" step="0.05" value="0" aria-label="شريط التقدم" />
+      <span id="durationLabel" class="time-text">00:00</span>
+    </div>
+
+    <div class="player-main-row">
+      <div class="now-playing-info">
+        <div id="activeParaTitle" class="now-title">اختر فقرة أو اضغط تشغيل</div>
+        <div id="repeatCounterBadge" class="now-sub">التكرار: متوقف</div>
+      </div>
+
+      <div class="transport-buttons">
+        <button id="prevParaBtn" class="icon-btn" type="button" title="الفقرة السابقة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+
+        <button id="playPauseBtn" class="play-hero-btn" type="button" title="تشغيل / إيقاف (اضغط مطولاً للتسريع 2x)">
+          <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" class="hidden" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <span id="turboBadge" class="turbo-pill hidden">2.0x</span>
+        </button>
+
+        <button id="nextParaBtn" class="icon-btn" type="button" title="الفقرة التالية">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+
+      <div class="speed-control-zone">
+        <button id="speedGestureBtn" class="speed-pill-btn" type="button" title="انقر أو اضغط مطولاً واسحب لتغيير السرعة">
+          <span class="speed-hint-arrows">◄</span>
+          <span id="speedValueLabel">1.00x</span>
+          <span class="speed-hint-arrows">►</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="speedDrawer" class="speed-drawer hidden">
+      <div class="speed-presets" id="speedPresets"></div>
+      <input id="smoothSpeedSlider" type="range" min="0.5" max="3.0" step="0.05" value="1.0" aria-label="شريط السرعة السلس" />
+    </div>
+  </footer>
+
+  <audio id="audioPlayer" preload="auto"></audio>
+  <script src="./app.js"></script>
+</body>
+</html>

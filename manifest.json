@@ -1,0 +1,28 @@
+{
+  "id": "./index.html",
+  "name": "Terminologie Juridique | المصطلحات القانونية",
+  "short_name": "Terminologie",
+  "description": "تطبيق المصطلحات القانونية بالفرنسية والعربية مع الصوت البشري والعمل بدون إنترنت",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061126",
+  "theme_color": "#091b3a",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
